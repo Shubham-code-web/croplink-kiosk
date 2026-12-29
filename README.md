@@ -2,7 +2,7 @@
 
 Offline-first digital agri-helpdesk for rural agri-input shops and farmer kiosks, featuring multilingual crop diagnostics, a multimodal voice/photo farming assistant (**Kisan Sahayak**), dosage calculation, outbreak detection, and live infrastructure planning telemetry.
 
-**Live App:** _Add your deployed Cloud Run URL here after publishing._
+**Live App:** [https://croplink-kiosk-app.ai.studio](https://croplink-kiosk-app.ai.studio)
 
 ---
 
