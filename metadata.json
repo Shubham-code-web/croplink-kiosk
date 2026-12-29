@@ -1,0 +1,6 @@
+{
+  "name": "CropLink Kiosk App",
+  "description": "Offline-first digital agri-helpdesk for rural kiosks, empowering farmers with local AI crop diagnosis, offline guidance, and infrastructure planning data.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
