@@ -78,6 +78,15 @@ Offline-first digital agri-helpdesk for rural agri-input shops and farmer kiosks
    NODE_ENV=production npm start
    ```
 
+## Production Hosting (Cloud Run / Render / Railway)
+
+Deploy this as a **Node.js web service** (not static-only GitHub Pages) so `/api/sync`, `/api/expert-ai/review`, and `/api/chatbot` remain active:
+- **Build command:** `npm run build`
+- **Start command:** `npm start`
+- **Environment variables:** `NODE_ENV=production`, `GEMINI_API_KEY=<server-secret>` (optional; offline fallback works without it), `APP_URL=<live-service-url>`
+- **Health check:** `GET /api/health`
+- **Media permissions:** `server.ts` sends `Permissions-Policy: camera=(self), microphone=(self), geolocation=(self)` for HTTPS camera and microphone access.
+
 ---
 
 ## Local Storage Keys

@@ -10,6 +10,12 @@ const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '25mb' }));
 
+// Explicitly allow camera, microphone, and geolocation on same-origin HTTPS
+app.use((req: Request, res: Response, next) => {
+  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=(self)');
+  next();
+});
+
 // In-memory sync store on server for prototype aggregation
 let syncedCasesStore: any[] = [];
 let syncedLogsStore: any[] = [];
@@ -366,6 +372,16 @@ app.get('/api/planner/insights', (req: Request, res: Response) => {
 async function setupServer() {
   const distPath = path.join(process.cwd(), 'dist');
 
+  const serveSpa = () => {
+    app.use(express.static(distPath));
+    app.get('*', (req: Request, res: Response) => {
+      if (req.path.startsWith('/api/')) {
+        return res.status(404).json({ status: 'error', message: 'API endpoint not found' });
+      }
+      res.sendFile(path.join(distPath, 'index.html'));
+    });
+  };
+
   if (process.env.NODE_ENV !== 'production') {
     try {
       const { createServer: createViteServer } = await import('vite');
@@ -375,16 +391,10 @@ async function setupServer() {
       });
       app.use(vite.middlewares);
     } catch {
-      app.use(express.static(distPath));
-      app.get('*', (req: Request, res: Response) => {
-        res.sendFile(path.join(distPath, 'index.html'));
-      });
+      serveSpa();
     }
   } else {
-    app.use(express.static(distPath));
-    app.get('*', (req: Request, res: Response) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
+    serveSpa();
   }
 
   app.listen(PORT, '0.0.0.0', () => {
